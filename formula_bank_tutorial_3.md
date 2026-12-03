@@ -285,6 +285,24 @@ $$
 H_c(s)=\frac{\Omega_c}{s+\Omega_c}\approx\frac{0.7781}{s+0.7781}
 $$
 
+### Step 6 — Bilinear transform: analog to digital transfer function
+
+$$
+s=\frac{2}{T_d}\frac{1-z^{-1}}{1+z^{-1}}
+$$
+
+$$
+H(z)=H_c\left(\frac{2}{T_d}\frac{1-z^{-1}}{1+z^{-1}}\right)
+$$
+
+For frequency responses, evaluate the analog transfer function at $s=j\Omega$ and the digital transfer function at $z=e^{j\omega}$. These evaluations are distinct from the bilinear substitution used to obtain the digital transfer function.
+
+For Tutorial 3, $T_d=2$, so the substitution simplifies to
+
+$$
+s=\frac{1-z^{-1}}{1+z^{-1}}
+$$
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
