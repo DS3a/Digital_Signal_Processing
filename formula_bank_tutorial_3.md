@@ -253,6 +253,24 @@ $$
 
 Do not take the square root of the squared magnitude to construct a causal filter. Find the poles of this rational product and select the left-half-plane poles for the causal, stable analog prototype.
 
+### Stability — analog s-plane versus digital z-plane
+
+For causal rational LTI filters (after pole-zero cancellation):
+
+- Analog: every pole must lie in the open left half-plane, $\operatorname{Re}(s_i)<0$.
+- Digital: every pole must lie strictly inside the unit circle, $|z_i|<1$.
+
+Why: analog natural modes $e^{st}=e^{\sigma t}e^{j\Omega t}$ decay when $\sigma<0$. Digital natural modes $z^n=r^ne^{j\omega n}$ decay when $r<1$. A pole on the boundary does not meet the BIBO stability condition.
+
+For the first-order Butterworth example:
+
+$$
+1-(s/\Omega_c)^2=0
+\quad\Rightarrow\quad s_{1,2}=\pm\Omega_c
+$$
+
+Retain the negative pole for the causal stable analog filter. Its denominator is $s-s_1=s+\Omega_c$.
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
