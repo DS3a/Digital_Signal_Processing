@@ -162,7 +162,26 @@ Python implementation (f–h) not covered yet.
 
 ## Task 2 — IIR filter design: Bilinear transform
 
-Pending study.
+### Step 1 — Frequency prewarping
+
+$
+\Omega=\frac{2}{T_d}\tan\left(\frac{\omega}{2}\right)
+$
+
+- $\omega$: digital angular frequency in rad/sample.
+- $\Omega$: analog angular frequency in rad/s.
+- $T_d$: sampling period in seconds.
+
+Prewarp both passband and stopband edges before designing the analog prototype. This compensates for the nonlinear frequency mapping of the bilinear transform.
+
+For Tutorial 3, Task 2, $T_d=2$, $\omega_p=0.24\pi$, and $\omega_s=0.5\pi$:
+
+$
+\Omega_p=\tan(0.12\pi)\approx0.3959,\qquad
+\Omega_s=\tan(0.25\pi)=1
+$
+
+Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
 
