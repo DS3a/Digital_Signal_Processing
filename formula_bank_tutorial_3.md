@@ -201,6 +201,42 @@ Use the same logarithm base in numerator and denominator. The exponent uses 10 r
 
 For Task 2, the prewarped edges and $A_p=1$ dB, $A_s=4$ dB give $N=1$.
 
+### Step 3 — Deriving order and cutoff from attenuation specifications
+
+Attenuation in positive dB for the Butterworth lowpass:
+
+$
+A(\Omega)=-10\log_{10}|H_c(j\Omega)|^2
+=10\log_{10}\left[1+(\Omega/\Omega_c)^{2N}\right]
+$
+
+At the half-power cutoff, $\Omega=\Omega_c$, the squared magnitude is $1/2$ and the gain is approximately -3.0103 dB.
+
+Meet the passband specification exactly and require at least the specified stopband attenuation:
+
+$
+(\Omega_p/\Omega_c)^{2N}=10^{A_p/10}-1
+$
+
+$
+(\Omega_s/\Omega_c)^{2N}\geq10^{A_s/10}-1
+$
+
+Dividing eliminates the unknown cutoff and yields
+
+$
+(\Omega_s/\Omega_p)^{2N}\geq
+\frac{10^{A_s/10}-1}{10^{A_p/10}-1}
+$
+
+Taking logarithms and rounding the lower bound up gives the order formula in Step 2. Once the integer order is fixed, solve the passband equality for the cutoff:
+
+$
+\Omega_c=\frac{\Omega_p}{(10^{A_p/10}-1)^{1/(2N)}}
+$
+
+For Task 2, $N=1$ gives $\Omega_c\approx0.7781$ rad/s.
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
