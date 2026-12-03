@@ -181,6 +181,26 @@ $
 \Omega_s=\tan(0.25\pi)=1
 $
 
+### Step 2 — Butterworth lowpass filter order
+
+For a unity-DC-gain analog Butterworth lowpass:
+
+$
+|H_c(j\Omega)|^2=\frac{1}{1+(\Omega/\Omega_c)^{2N}}
+$
+
+Here $N$ is the filter order and $\Omega_c$ is the half-power (approximately -3 dB) cutoff.
+
+For positive passband and stopband attenuation specifications $A_p,A_s$ in dB, with $\Omega_s>\Omega_p>0$:
+
+$
+N=\left\lceil\frac{\log\left(\frac{10^{A_s/10}-1}{10^{A_p/10}-1}\right)}{2\log(\Omega_s/\Omega_p)}\right\rceil
+$
+
+Use the same logarithm base in numerator and denominator. The exponent uses 10 rather than 20 because the response is magnitude squared. Round up to meet both specifications.
+
+For Task 2, the prewarped edges and $A_p=1$ dB, $A_s=4$ dB give $N=1$.
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
