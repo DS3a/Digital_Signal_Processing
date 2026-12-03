@@ -129,7 +129,36 @@ This is a group-delay bound, not a sufficient guarantee of tone detection within
 
 ## Task 1(e–h) — Goertzel algorithm
 
-Pending study.
+Efficiently evaluates a selected frequency rather than computing the entire DFT. Useful for DTMF detection.
+
+For a block of $N$ input samples and target frequency $f_m$:
+
+$
+k=\frac{f_m}{f_s}N,\qquad
+\omega_m=\frac{2\pi k}{N},\qquad
+a=2\cos\omega_m,\qquad b=-e^{-j\omega_m}
+$
+
+From the signal flow graph in Tutorial 3, Task 1(e), with internal state $v[n]$ (called $z(n)$ in the tutorial):
+
+$
+v[n]=x[n]+av[n-1]-v[n-2]
+$
+
+$
+y[n]=v[n]+bv[n-1]
+$
+
+Taking the Z-transform with zero initial conditions:
+
+$
+H(z)=\frac{Y(z)}{X(z)}
+=\frac{1+bz^{-1}}{1-az^{-1}+z^{-2}}
+$
+
+General exam skill: write an equation for each internal node, apply $z^{-1}$ for every unit delay, then eliminate internal variables.
+
+Python implementation (f–h) not covered yet.
 
 ## Task 2 — IIR filter design: Bilinear transform
 
