@@ -271,6 +271,20 @@ $$
 
 Retain the negative pole for the causal stable analog filter. Its denominator is $s-s_1=s+\Omega_c$.
 
+### Step 5 — Normalize the analog lowpass gain
+
+For stable Butterworth poles $s_i$, construct the denominator from the factors $(s-s_i)$ and choose the numerator $K$ so that $H_c(0)=1$:
+
+$$
+H_c(s)=\frac{K}{\prod_{i=1}^{N}(s-s_i)},\qquad K=\prod_{i=1}^{N}(-s_i)
+$$
+
+For the first-order example, $s_1=-\Omega_c$:
+
+$$
+H_c(s)=\frac{\Omega_c}{s+\Omega_c}\approx\frac{0.7781}{s+0.7781}
+$$
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
