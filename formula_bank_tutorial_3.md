@@ -237,6 +237,22 @@ $$
 
 For Task 2, $N=1$ gives $\Omega_c\approx0.7781$ rad/s.
 
+### Step 4 — From squared magnitude to the analog transfer function
+
+For a real-coefficient analog filter:
+
+$$
+|H_c(j\Omega)|^2=H_c(j\Omega)H_c(-j\Omega)
+$$
+
+With $s=j\Omega$, substitute $\Omega^2=-s^2$ into the squared Butterworth magnitude:
+
+$$
+H_c(s)H_c(-s)=\frac{1}{1+(-1)^N(s/\Omega_c)^{2N}}
+$$
+
+Do not take the square root of the squared magnitude to construct a causal filter. Find the poles of this rational product and select the left-half-plane poles for the causal, stable analog prototype.
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
