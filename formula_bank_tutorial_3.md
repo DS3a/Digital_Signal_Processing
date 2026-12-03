@@ -303,6 +303,19 @@ $$
 s=\frac{1-z^{-1}}{1+z^{-1}}
 $$
 
+Substituting into the first-order analog prototype and multiplying through by $1+z^{-1}$ gives
+
+$$
+H(z)=\frac{\Omega_c(1+z^{-1})}{(2/T_d+\Omega_c)+(\Omega_c-2/T_d)z^{-1}}
+$$
+
+Normalize by dividing numerator and denominator by the constant denominator coefficient. For Task 2(b):
+
+$$
+H(z)\approx\frac{0.7781+0.7781z^{-1}}{1.7781-0.2219z^{-1}}
+\approx\frac{0.4376+0.4376z^{-1}}{1-0.1248z^{-1}}
+$$
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
