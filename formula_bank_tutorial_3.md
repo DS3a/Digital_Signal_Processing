@@ -316,6 +316,46 @@ H(z)\approx\frac{0.7781+0.7781z^{-1}}{1.7781-0.2219z^{-1}}
 \approx\frac{0.4376+0.4376z^{-1}}{1-0.1248z^{-1}}
 $$
 
+### Step 7 — IIR implementation and Direct Form II (Task 2c)
+
+For a normalized rational digital transfer function,
+
+$$
+H(z)=\frac{\sum_{k=0}^{M}b_k z^{-k}}{1+\sum_{k=1}^{N}a_k z^{-k}},
+$$
+
+the corresponding difference equation is
+
+$$
+y[n]=\sum_{k=0}^{M}b_k x[n-k]-\sum_{k=1}^{N}a_k y[n-k].
+$$
+
+An uncancelled nonzero pole in a causal rational transfer function gives an infinite impulse response. Exact direct convolution would require infinitely many terms; recursive implementation avoids this.
+
+Direct Form II introduces an internal signal $v[n]$ and shares a delay line:
+
+$$
+v[n]=x[n]-\sum_{k=1}^{N}a_k v[n-k]
+$$
+
+$$
+y[n]=\sum_{k=0}^{M}b_k v[n-k].
+$$
+
+This requires $\max(M,N)$ delay elements, rather than separate input and output delay lines.
+
+For Task 2(c):
+
+$$
+v[n]=x[n]+0.1248v[n-1]
+$$
+
+$$
+y[n]=0.4376v[n]+0.4376v[n-1]
+$$
+
+Signal flow: add the input and the delayed internal signal multiplied by $0.1248$ to produce $v[n]$. Pass $v[n]$ through one unit delay to obtain $v[n-1]$. Multiply the current and delayed internal signals by $0.4376$ each and sum them to obtain the output.
+
 Remaining design steps pending study.
 
 ## Task 3 — IIR filter design: Impulse invariance method
